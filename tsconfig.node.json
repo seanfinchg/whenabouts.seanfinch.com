@@ -7,6 +7,7 @@
     "types": ["node"],
     "skipLibCheck": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
 
@@ -19,5 +20,10 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts", "eslint.config.ts"]
+  "include": [
+    "vite.config.ts",
+    "eslint.config.ts",
+    "scripts/build-info.ts",
+    "scripts/build-info.test.ts"
+  ]
 }
