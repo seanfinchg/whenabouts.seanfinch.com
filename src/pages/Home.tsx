@@ -4,7 +4,7 @@ import { useTheme } from "../contexts/theme";
 function Home() {
   const { theme } = useTheme();
   useEffect(() => {
-    document.title = "Home - Sean Finch • SoCal";
+    document.title = "Whenabouts • seanfinch.com";
   }, []);
 
   return (
@@ -13,9 +13,8 @@ function Home() {
     >
       <div className="w-full">
         <div className="flex flex-col items-center text-center">
-          <p className="mt-20 mb-12 text-7xl font-jost font-extrabold">
-            Work in Progress. Check back soon!
-          </p>
+          <h1 className="mt-20 mb-4 text-7xl font-jost font-extrabold">Whenabouts</h1>
+          <p className="mb-12 text-4xl font-jost font-bold">Work in Progress. Check back soon!</p>
         </div>
       </div>
     </div>
