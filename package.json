@@ -9,6 +9,7 @@
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
     "preview": "vite preview",
+    "test": "node --test \"scripts/*.test.ts\"",
     "format": "oxfmt",
     "format:check": "oxfmt --check"
   },
