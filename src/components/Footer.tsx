@@ -29,18 +29,22 @@ const Footer: React.FC = () => {
       className={`relative bottom-0 py-4 w-full text-center ${theme === "light" ? "bg-light-mode text-dark-mode" : "bg-dark-mode text-light-mode"}`}
     >
       <p>{getLinkElement("https://seanfinch.com", "seanfinch.com")}</p>
-      {/* Which release is live: "v2026.12.3 · a1b2c3d · Source" (plus the context off production). */}
+      {/* Which commit and branch are live: "v2026.12.3 · a1b2c3d · prod · Source". */}
       <p className="mt-1 text-xs opacity-70" title={`Built ${build.builtAt}`}>
         {build.version && <>v{build.version} · </>}
         {shortSha && (
           <>
-            <a href={`${REPO}/commit/${build.commit}`} className={link}>
+            <a
+              href={`${REPO}/commit/${build.commit}`}
+              className={link}
+              title={`Built from ${build.label} at ${build.commit}`}
+            >
               {shortSha}
             </a>
             {" · "}
           </>
         )}
-        {build.context !== "production" && <>{build.context} · </>}
+        <>{build.label} · </>
         <a href={REPO} className={link}>
           Source
         </a>
