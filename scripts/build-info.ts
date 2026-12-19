@@ -4,6 +4,8 @@
 //            so it is null until it does; the footer then shows only the commit.
 //   commit   COMMIT_REF (Netlify) or git rev-parse HEAD.
 //   context  Netlify's CONTEXT, mapped to production | preview | <branch> | local.
+//   branch   BUILD_BRANCH (Docker build arg), BRANCH (Netlify) or the checked-out branch.
+//   label    what the footer shows beside the commit: the branch on production (prod), else context.
 import { spawnSync } from "node:child_process";
 
 export interface BuildInfo {
@@ -11,6 +13,7 @@ export interface BuildInfo {
   commit: string | null;
   context: string;
   branch: string | null;
+  label: string;
   builtAt: string;
 }
 
@@ -34,6 +37,11 @@ export const contextLabel = (context: string | undefined, branch: string | null)
   return context || "local";
 };
 
+// The footer label: production names the branch it was built from, so a prod merge commit
+// (titled "Merge pull request #N from .../stage" on GitHub) still reads as prod.
+export const stampLabel = (context: string, branch: string | null): string =>
+  context === "production" ? branch || "production" : context;
+
 // The newest release tag pointing at HEAD, from `git tag --points-at HEAD` output.
 export const releaseTag = (pointsAt: string | null): string | null =>
   (pointsAt ?? "")
@@ -47,12 +55,15 @@ export const getBuildInfo = (
 ): BuildInfo => {
   const { env = process.env, git = runGit, now = new Date() } = options;
   const commit = env["COMMIT_REF"] || git(["rev-parse", "HEAD"]) || null;
-  const branch = env["BRANCH"] || git(["rev-parse", "--abbrev-ref", "HEAD"]) || null;
+  const branch =
+    env["BUILD_BRANCH"] || env["BRANCH"] || git(["rev-parse", "--abbrev-ref", "HEAD"]) || null;
+  const context = contextLabel(env["CONTEXT"], branch);
   return {
     version: releaseTag(git(["tag", "--points-at", "HEAD"])),
     commit,
-    context: contextLabel(env["CONTEXT"], branch),
+    context,
     branch,
+    label: stampLabel(context, branch),
     builtAt: now.toISOString(),
   };
 };
