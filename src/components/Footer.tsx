@@ -4,24 +4,21 @@ import { useTheme } from "../contexts/theme";
 const REPO = "https://github.com/seanfinchg/whenabouts.seanfinch.com";
 const build = __BUILD_INFO__;
 const shortSha = build.commit?.slice(0, 7);
-const link = "text-indigo-500 hover:text-indigo-600";
 
 const Footer: React.FC = () => {
   const { theme } = useTheme();
-
-  const openLinkInNewTab = (url: string) => {
-    window.open(url, "_blank");
-  };
+  // indigo-700 on white and indigo-300 on #242424 both clear WCAG AA (4.5:1) for small text.
+  // The build line is muted with a gray, not opacity, so its links keep their contrast.
+  const muted = theme === "light" ? "text-gray-600" : "text-gray-400";
+  const link =
+    theme === "light"
+      ? "text-indigo-700 hover:text-indigo-900"
+      : "text-indigo-300 hover:text-indigo-100";
 
   const getLinkElement = (url: string, text: string) => (
-    <span
-      className="font-medium text-indigo-500 hover:text-indigo-600"
-      onClick={() => {
-        openLinkInNewTab(url);
-      }}
-    >
+    <a href={url} target="_blank" rel="noopener noreferrer" className={`font-medium ${link}`}>
       {text}
-    </span>
+    </a>
   );
 
   return (
@@ -30,7 +27,7 @@ const Footer: React.FC = () => {
     >
       <p>{getLinkElement("https://seanfinch.com", "seanfinch.com")}</p>
       {/* Which commit and branch are live: "v2026.12.3 · a1b2c3d · prod · Source". */}
-      <p className="mt-1 text-xs opacity-70" title={`Built ${build.builtAt}`}>
+      <p className={`mt-1 text-xs ${muted}`} title={`Built ${build.builtAt}`}>
         {build.version && <>v{build.version} · </>}
         {shortSha && (
           <>

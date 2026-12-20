@@ -1,1 +1,5 @@
-/*    /index.html   200
+# Netlify rewrites. Static files (robots.txt, sitemap.xml, assets) are served first.
+# The app has one real route; every other path gets the app shell with a 404 status so
+# the client-side NotFound page renders and crawlers see a real 404.
+/     /index.html   200
+/*    /index.html   404
