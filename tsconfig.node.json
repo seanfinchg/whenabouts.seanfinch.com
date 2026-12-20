@@ -24,6 +24,9 @@
     "vite.config.ts",
     "eslint.config.ts",
     "scripts/build-info.ts",
-    "scripts/build-info.test.ts"
+    "scripts/build-info.test.ts",
+    "scripts/whenabouts.test.ts",
+    "src/lib/*.ts",
+    "src/fixtures/*.ts"
   ]
 }

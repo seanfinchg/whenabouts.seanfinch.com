@@ -22,3 +22,6 @@
     cursor: pointer;
   }
 }
+
+/* The theme toggle sets .dark or .light on <html>; dark: follows it, not the media query. */
+@custom-variant dark (&:where(.dark, .dark *));
