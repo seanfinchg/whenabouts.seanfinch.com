@@ -28,6 +28,18 @@ const Links: React.FC<{ onClick?: () => void }> = ({ onClick }) => {
   );
 };
 
+// Icon-only button: the label names the action, and the icon is hidden from screen readers.
+const ThemeToggle: React.FC<{ theme: string; onClick: () => void }> = ({ theme, onClick }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    className="text-5xl md:text-xl"
+    aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+  >
+    {theme === "light" ? <FaMoon aria-hidden="true" /> : <FaSun aria-hidden="true" />}
+  </button>
+);
+
 const Navbar: React.FC = () => {
   const isMobile = useMediaQuery({ query: "(max-width: 768px)" });
   const [isOpen, setIsOpen] = useState(false);
@@ -51,17 +63,20 @@ const Navbar: React.FC = () => {
   };
 
   return (
-    <div
+    <nav
+      aria-label="Main"
       className={`w-full text-center flex justify-between px-4 h-24 md:h-16 items-center ${getThemeCSS()}`}
     >
       <div className="flex items-center w-full">
         <button
           className="text-6xl md:invisible"
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
           onClick={() => {
             setIsOpen(!isOpen);
           }}
         >
-          ☰
+          <span aria-hidden="true">☰</span>
         </button>
         <div className={getStyleForMobileNavbar()}>
           {(isOpen || !isMobile) && (
@@ -71,19 +86,11 @@ const Navbar: React.FC = () => {
               }}
             />
           )}
-          {!isMobile && (
-            <button onClick={toggleTheme} className="text-5xl md:text-xl">
-              {theme === "light" ? <FaMoon /> : <FaSun />}
-            </button>
-          )}
+          {!isMobile && <ThemeToggle theme={theme} onClick={toggleTheme} />}
         </div>
       </div>
-      {isMobile && (
-        <button onClick={toggleTheme} className="text-5xl md:text-xl">
-          {theme === "light" ? <FaMoon /> : <FaSun />}
-        </button>
-      )}
-    </div>
+      {isMobile && <ThemeToggle theme={theme} onClick={toggleTheme} />}
+    </nav>
   );
 };
 
