@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
 import { useMediaQuery } from "react-responsive";
 import { useTheme } from "../contexts/theme";
@@ -46,6 +46,21 @@ const Navbar: React.FC = () => {
   const isMobile = useMediaQuery({ query: "(max-width: 767.98px)" });
   const [isOpen, setIsOpen] = useState(false);
   const { theme, setTheme } = useTheme();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Escape closes the open phone menu and puts focus back on the button that opened it.
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setIsOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [isOpen]);
 
   const toggleTheme = () => {
     setTheme((prevTheme) => (prevTheme === "light" ? "dark" : "light"));
@@ -72,6 +87,7 @@ const Navbar: React.FC = () => {
       <div className="flex items-center w-full">
         {isMobile && (
           <button
+            ref={menuButtonRef}
             type="button"
             className="text-6xl"
             aria-label={isOpen ? "Close menu" : "Open menu"}
