@@ -17,7 +17,7 @@
   "dependencies": {
     "@fontsource/jost": "5.3.1",
     "@fontsource/raleway": "5.3.1",
-    "@fontsource/roboto-slab": "5.3.1",
+    "@fontsource/roboto-slab": "6.0.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-icons": "5.7.0",
