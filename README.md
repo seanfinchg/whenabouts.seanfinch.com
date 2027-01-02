@@ -1,6 +1,16 @@
 # Whenabouts
 
-A web application that takes in an itinerary for a business trip that crosses timezones and outputs the time in each timezone. Currently a work in progress.
+Paste a multi-city itinerary and see one timeline lane per time zone, with "it's 3 am at home"
+warnings, the best times to call home each day and a simple jet-lag plan. It runs entirely in the
+browser on the `Intl` API: no backend and no time-zone library. Trips are kept in `localStorage`
+and shared by URL.
+
+```
+SFO Mon 7:00 → JFK Mon 15:30
+JFK Wed 19:00 → LHR Thu 7:10
+```
+
+Run it: `mise exec -- pnpm install && mise exec -- pnpm dev`. Tests: `mise exec -- pnpm test`.
 
 ### Technologies used:
 
