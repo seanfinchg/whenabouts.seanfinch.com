@@ -1,12 +1,17 @@
 @import "@fontsource/roboto-slab/index.css";
 @import "@fontsource/raleway/index.css";
 @import "@fontsource/jost/index.css";
+/* index.css ships only weight 400; the headings and buttons use medium, bold and extrabold,
+   which the browser otherwise fakes by smearing the 400 face. */
+@import "@fontsource/jost/500.css";
+@import "@fontsource/jost/700.css";
+@import "@fontsource/jost/800.css";
 @import "tailwindcss";
 
 @theme {
-  --font-raleway: "Raleway", monospace;
-  --font-roboto-slab: "Roboto Slab", monospace;
-  --font-jost: "Jost", monospace;
+  --font-raleway: "Raleway", sans-serif;
+  --font-roboto-slab: "Roboto Slab", serif;
+  --font-jost: "Jost", sans-serif;
 
   --color-dark-mode: #242424;
   --color-ultra-dark-mode: #1a1a1a;
