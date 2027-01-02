@@ -1,0 +1,50 @@
+# Tool versions. `mise install` gets them; `mise tasks` lists the tasks.
+# Node must match NODE_VERSION in netlify.toml; pnpm must match "packageManager" in
+# package.json. `mise run check:versions` (also in CI) fails if they drift.
+[tools]
+node = "24.24.0"
+pnpm = "10.34.10"
+
+[env]
+FORCE_COLOR = "1"
+
+# Each task runs the package.json script of the same name, so mise and pnpm stay in step.
+[tasks.setup]
+description = "First-time setup: dependencies"
+run = "pnpm install --frozen-lockfile"
+
+[tasks.dev]
+description = "Vite dev server with hot reload"
+run = "pnpm run dev"
+
+[tasks.build]
+description = "Typecheck, then production build into dist/"
+run = "pnpm run build"
+
+[tasks.preview]
+description = "Serve the production build"
+run = "pnpm run preview"
+
+[tasks.lint]
+description = "ESLint, no warnings allowed"
+run = "pnpm run lint"
+
+[tasks.typecheck]
+description = "TypeScript type check"
+run = "pnpm run typecheck"
+
+[tasks.test]
+description = "Unit tests (node --test)"
+run = "pnpm run test"
+
+[tasks.format]
+description = "Format everything"
+run = "pnpm run format"
+
+[tasks."format:check"]
+description = "Check formatting"
+run = "pnpm run format:check"
+
+[tasks."check:versions"]
+description = "Fail if the Node or pnpm pins drift between mise.toml, netlify.toml and package.json"
+run = "pnpm run check:versions"
