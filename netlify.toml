@@ -1,12 +1,17 @@
 [build]
-command = "npm run build"
+command = "pnpm run build"
 publish = "dist"
+
+# Netlify reads pnpm from package.json "packageManager". Node must match mise.toml
+# (scripts/check-versions.mjs checks).
+[build.environment]
+NODE_VERSION = "24.24.0"
 
 # Non-production deploys (Deploy Previews and branch deploys of dev/stage) must stay out of
 # search indexes. The script adds X-Robots-Tag noindex and a Disallow-all robots.txt, and
 # refuses to run when CONTEXT is production.
 [context.deploy-preview]
-command = "npm run build && node scripts/netlify-noindex.mjs"
+command = "pnpm run build && node scripts/netlify-noindex.mjs"
 
 [context.branch-deploy]
-command = "npm run build && node scripts/netlify-noindex.mjs"
+command = "pnpm run build && node scripts/netlify-noindex.mjs"
