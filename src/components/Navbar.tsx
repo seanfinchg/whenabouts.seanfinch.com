@@ -41,7 +41,9 @@ const ThemeToggle: React.FC<{ theme: string; onClick: () => void }> = ({ theme, 
 );
 
 const Navbar: React.FC = () => {
-  const isMobile = useMediaQuery({ query: "(max-width: 768px)" });
+  // One px below Tailwind's md (48rem = 768px): at exactly 768px the old max-width: 768px query
+  // chose the mobile layout while md: hid the menu button, leaving no way to reach the links.
+  const isMobile = useMediaQuery({ query: "(max-width: 767.98px)" });
   const [isOpen, setIsOpen] = useState(false);
   const { theme, setTheme } = useTheme();
 
@@ -68,16 +70,19 @@ const Navbar: React.FC = () => {
       className={`w-full text-center flex justify-between px-4 h-24 md:h-16 items-center ${getThemeCSS()}`}
     >
       <div className="flex items-center w-full">
-        <button
-          className="text-6xl md:invisible"
-          aria-label={isOpen ? "Close menu" : "Open menu"}
-          aria-expanded={isOpen}
-          onClick={() => {
-            setIsOpen(!isOpen);
-          }}
-        >
-          <span aria-hidden="true">☰</span>
-        </button>
+        {isMobile && (
+          <button
+            type="button"
+            className="text-6xl"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+            onClick={() => {
+              setIsOpen(!isOpen);
+            }}
+          >
+            <span aria-hidden="true">☰</span>
+          </button>
+        )}
         <div className={getStyleForMobileNavbar()}>
           {(isOpen || !isMobile) && (
             <Links
