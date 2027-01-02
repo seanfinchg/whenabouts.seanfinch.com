@@ -10,7 +10,7 @@ SFO Mon 7:00 → JFK Mon 15:30
 JFK Wed 19:00 → LHR Thu 7:10
 ```
 
-Run it: `npm ci && npm run dev`. Tests: `npm test`.
+Run it: `mise exec -- pnpm install && mise exec -- pnpm dev`. Tests: `mise exec -- pnpm test`.
 
 ### Technologies used:
 
